@@ -1,0 +1,473 @@
+/* ==========================================================================
+   The Dweller (chapter 01): mode switch, passage overlay, anatomy callouts
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Instrument: mode switch + panes
+   -------------------------------------------------------------------------- */
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 10px 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-btn:hover {
+  color: var(--paper-dim);
+}
+
+.mode-btn.is-active {
+  background: rgba(243, 238, 227, 0.095);
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(243, 238, 227, 0.14);
+}
+
+.mode-name {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.mode-sub {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 500;
+  letter-spacing: 0.045em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.mode-btn.is-active .mode-sub {
+  color: var(--muted);
+}
+
+.dweller-pane--passage {
+  display: none;
+}
+
+.app[data-dweller-mode='passage'] .dweller-pane--shadow {
+  display: none;
+}
+
+.app[data-dweller-mode='passage'] .dweller-pane--passage {
+  display: block;
+}
+
+[data-panel='dweller'] .shape-card {
+  margin-top: 2px;
+}
+
+.passage-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.text-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--paper-dim);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.text-btn:hover {
+  border-color: var(--line-strong);
+  background: rgba(243, 238, 227, 0.06);
+  color: var(--paper);
+}
+
+.passage-hint {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  line-height: 1.48;
+  color: var(--muted-2);
+}
+
+/* --------------------------------------------------------------------------
+   Stage overlay: shadow legend / passage slice card
+   -------------------------------------------------------------------------- */
+
+.overlay-dweller {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.dweller-legend {
+  display: flex;
+  width: 100%;
+}
+
+.overlay-dweller .dweller-passage {
+  display: none;
+}
+
+.app[data-dweller-mode='passage'] .overlay-dweller .dweller-legend {
+  display: none;
+}
+
+.app[data-dweller-mode='passage'] .overlay-dweller .dweller-passage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 11px 16px 9px;
+  border-radius: 16px;
+  border: 1px solid rgba(243, 238, 227, 0.11);
+  background: rgba(7, 9, 16, 0.64);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.32);
+  pointer-events: auto;
+}
+
+.overlay-dweller .timeline-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(79, 220, 255, 0.28) 0%,
+    rgba(79, 220, 255, 0.9) 20%,
+    #fff0d6 50%,
+    rgba(255, 171, 69, 0.9) 80%,
+    rgba(255, 171, 69, 0.28) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Anatomy callouts (Shadow mode)
+   -------------------------------------------------------------------------- */
+
+.dweller-labels-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.dweller-labels-layer.is-on {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dweller-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px 3px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 238, 227, 0.14);
+  background: rgba(5, 6, 11, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--paper-dim);
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.dl-dot {
+  display: block;
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(100, 226, 255, 0.85);
+}
+
+.dweller-label--amber .dl-dot {
+  background: var(--amber);
+  box-shadow: 0 0 8px rgba(255, 179, 80, 0.85);
+}
+
+.dl-title {
+  color: var(--paper);
+}
+
+.dl-note {
+  font-size: 8px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.app.ui-hidden .dweller-labels-layer {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Compact layout + narrow nav
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   Short desktop viewports: keep the Dweller panel and story inside the frame
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1181px) and (max-height: 880px) {
+  .story {
+    top: calc(var(--topbar-h) + 16px);
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+  }
+
+  .story h1 {
+    margin-bottom: 11px;
+  }
+
+  .lead {
+    margin-bottom: 14px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 830px) {
+  [data-panel='dweller'] .panel-head {
+    margin-bottom: 9px;
+  }
+
+  [data-panel='dweller'] .mode-switch {
+    margin-bottom: 8px;
+  }
+
+  [data-panel='dweller'] .mode-btn {
+    padding: 5px 9px 6px;
+  }
+
+  [data-panel='dweller'] .rot-row {
+    height: 25px;
+  }
+
+  [data-panel='dweller'] .rotation-group + .rotation-group {
+    margin-top: 6px;
+    padding-top: 5px;
+  }
+
+  [data-panel='dweller'] .panel-block {
+    margin-top: 8px;
+  }
+
+  [data-panel='dweller'] .chip {
+    padding: 4px 9px;
+  }
+
+  [data-panel='dweller'] .panel-divider {
+    margin: 9px 0 7px;
+  }
+
+  [data-panel='dweller'] .lens-control input[type='range'].range {
+    height: 21px;
+  }
+
+  [data-panel='dweller'] .toggle-row {
+    margin-top: 8px;
+  }
+
+  [data-panel='dweller'] .panel-footnote {
+    display: none;
+  }
+
+  [data-panel='dweller'] .transport-row {
+    margin-bottom: 10px;
+  }
+
+  [data-panel='dweller'] .shape-card {
+    padding: 10px 12px 9px;
+  }
+
+  [data-panel='dweller'] .shape-name {
+    font-size: 24px;
+  }
+
+  [data-panel='dweller'] .passage-foot {
+    gap: 6px;
+    margin-top: 9px;
+  }
+}
+
+@media (min-width: 1181px) and (max-height: 750px) {
+  .story {
+    top: calc(var(--topbar-h) + 12px);
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .story h1 {
+    margin-bottom: 8px;
+  }
+
+  .story h1 span {
+    font-size: clamp(42px, 3.5vw, 56px);
+  }
+
+  .story h1 em {
+    margin-top: 2px;
+    font-size: clamp(30px, 2.6vw, 44px);
+  }
+
+  .lead {
+    margin-bottom: 8px;
+    font-size: 13.4px;
+    line-height: 1.5;
+  }
+
+  .idea {
+    margin-bottom: 8px;
+    padding: 8px 11px 8px 13px;
+  }
+
+  .idea p {
+    font-size: 12px;
+    line-height: 1.46;
+  }
+
+  .try {
+    margin-bottom: 8px;
+    padding-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  .facts {
+    padding-top: 8px;
+  }
+
+  .facts dt {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 1180px) {
+  .overlay-dweller .dweller-passage {
+    padding: 9px 11px 8px;
+    border-radius: 14px;
+    background: rgba(7, 9, 16, 0.78);
+  }
+
+  .overlay-dweller .timeline-head {
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 3px;
+  }
+
+  .overlay-dweller .timeline-kicker {
+    display: inline;
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .overlay-dweller .timeline-live {
+    font-size: 17px;
+  }
+
+  .overlay-dweller .timeline-labels {
+    padding-top: 2px;
+    font-size: 6.8px;
+    letter-spacing: 0.07em;
+  }
+
+  .dweller-label {
+    gap: 4px;
+    padding: 2px 7px 2px 5px;
+    font-size: 7.5px;
+  }
+
+  .dl-note {
+    font-size: 7.5px;
+  }
+}
+
+@media (max-width: 600px) {
+  .chapter-tab .tab-label {
+    display: none;
+  }
+
+  .chapter-tab.is-active .tab-label {
+    display: inline;
+  }
+
+  .chapter-tab {
+    gap: 4px;
+  }
+
+  .dl-note {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .mode-sub {
+    font-size: 6.8px;
+    letter-spacing: 0.03em;
+  }
+
+  .overlay-dweller .timeline-kicker {
+    font-size: 7px;
+    letter-spacing: 0.05em;
+  }
+
+  .overlay-dweller .timeline-live {
+    font-size: 15.5px;
+  }
+
+  .overlay-dweller .timeline-labels {
+    font-size: 6.2px;
+    letter-spacing: 0.05em;
+  }
+}

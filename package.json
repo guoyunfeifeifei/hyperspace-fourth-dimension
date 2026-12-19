@@ -1,0 +1,23 @@
+{
+  "name": "hyperspace-fourth-dimension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HYPERSPACE — an interactive field guide to the fourth dimension, built with Three.js.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5188",
+    "start": "vite --host 127.0.0.1 --port 5188",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4188",
+    "check:math": "node tools/check-math.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

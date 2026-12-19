@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060b" />
+    <meta
+      name="description"
+      content="HYPERSPACE is an interactive field guide to the fourth dimension: meet the Dweller, a four-dimensional humanoid seen as a 4D shadow and as a 3D cross-section, then tumble a tesseract, pass one through our space, spin a 24-cell and explore a 3-sphere."
+    />
+    <title>HYPERSPACE — A Field Guide to the Fourth Dimension</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-Do83DhuN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CGrbxaTY.css">
+  </head>
+  <body>
+    <div id="app" class="app is-loading" data-chapter="dweller" data-dweller-mode="shadow">
+      <canvas id="stage" aria-label="Interactive three-dimensional view of four-dimensional geometry"></canvas>
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div class="vertex-labels" id="vertexLabels" aria-hidden="true"></div>
+      <div class="dweller-labels-layer" id="dwellerLabels" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="brand" id="brandHome" type="button" aria-label="Hyperspace — go to chapter one">
+          <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 4 34 12v16L20 36 6 28V12z" />
+            <path d="M20 12 27 16v8l-7 4-7-4v-8z" />
+            <path d="M20 4v8M6 12l7 4M6 28l7-4M20 36v-8M34 12l-7 4M34 28l-7-4" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">HYPERSPACE</span>
+            <span class="brand-sub">A field guide to the fourth dimension</span>
+          </span>
+        </button>
+
+        <nav class="chapter-nav" aria-label="Chapters">
+          <button type="button" class="chapter-tab is-active" data-go="dweller" aria-current="page">
+            <span class="tab-num">01</span><span class="tab-label">Dweller</span>
+          </button>
+          <button type="button" class="chapter-tab" data-go="shadow">
+            <span class="tab-num">02</span><span class="tab-label">Shadow</span>
+          </button>
+          <button type="button" class="chapter-tab" data-go="slice">
+            <span class="tab-num">03</span><span class="tab-label">Passage</span>
+          </button>
+          <button type="button" class="chapter-tab" data-go="double">
+            <span class="tab-num">04</span><span class="tab-label">Double Spin</span>
+          </button>
+          <button type="button" class="chapter-tab" data-go="sphere">
+            <span class="tab-num">05</span><span class="tab-label">Hypersphere</span>
+          </button>
+        </nav>
+
+        <div class="top-actions">
+          <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="false" title="Toggle ambient sound (M)">
+            <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="sound-label" id="soundLabel">Sound off</span>
+          </button>
+          <button type="button" class="notes-toggle" id="notesOpen" title="Open field notes (F)">
+            <span>Field notes</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 2.5h7.5A2.5 2.5 0 0 1 13 5v8.5H5.5A2.5 2.5 0 0 1 3 11z" /><path d="M3 11a2 2 0 0 1 2-2h8M6 6h4" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage-overlays" id="stageOverlays">
+        <div class="stage-readout" id="stageReadout">
+          <span class="readout-dot" aria-hidden="true"></span>
+          <span class="readout-label" id="stageLabel">THE DWELLER · 4D SHADOW</span>
+          <span class="readout-sep" aria-hidden="true"></span>
+          <span class="readout-tag" id="stageTag">what reaches our eyes</span>
+        </div>
+
+        <div class="stage-bottom">
+          <div class="overlay overlay-legend" data-overlay="legend">
+            <span class="legend-end"><i class="legend-dot legend-dot--low"></i>FARTHER IN W</span>
+            <div class="legend-bar" aria-hidden="true"></div>
+            <span class="legend-end">NEARER IN W<i class="legend-dot legend-dot--high"></i></span>
+          </div>
+
+          <div class="overlay overlay-timeline" data-overlay="timeline">
+            <div class="timeline-head">
+              <span class="timeline-kicker">A 3D universe sliding through a 4D cube</span>
+              <span class="timeline-live" id="timelineShape">Truncated tetrahedron</span>
+            </div>
+            <div class="timeline-track" id="timelineTrack">
+              <div class="timeline-bar" aria-hidden="true"></div>
+              <div class="timeline-ticks" aria-hidden="true">
+                <i style="left: 0%"></i><i style="left: 25%"></i><i style="left: 50%"></i><i style="left: 75%"></i><i style="left: 100%"></i>
+              </div>
+              <div class="timeline-thumb" id="timelineThumb" aria-hidden="true"></div>
+              <input type="range" id="timelineRange" min="-2" max="2" step="0.001" value="0.58" aria-label="Cross-section position in the fourth dimension" />
+            </div>
+            <div class="timeline-labels" aria-hidden="true">
+              <span>POINT</span><span>TETRAHEDRON</span><span>OCTAHEDRON</span><span>TETRAHEDRON</span><span>POINT</span>
+            </div>
+          </div>
+
+          <div class="overlay overlay-sphere-note" data-overlay="sphere-note">
+            <span class="sphere-note-main">A stereographic map of the 3-sphere</span>
+            <span class="sphere-note-sub">Every ring links every other ring exactly once.</span>
+          </div>
+
+          <div class="overlay overlay-dweller is-active" data-overlay="dweller">
+            <div class="dweller-legend overlay-legend">
+              <span class="legend-end"><i class="legend-dot legend-dot--low"></i>FARTHER IN W</span>
+              <div class="legend-bar" aria-hidden="true"></div>
+              <span class="legend-end">NEARER IN W<i class="legend-dot legend-dot--high"></i></span>
+            </div>
+            <div class="dweller-passage">
+              <div class="timeline-head">
+                <span class="timeline-kicker">Slicing the Dweller at w = <span id="dwellerOverlayEq">-2.000</span></span>
+                <span class="timeline-live" id="dwellerTimelineRegion">Before entry</span>
+              </div>
+              <div class="timeline-track" id="dwellerTimelineTrack">
+                <div class="timeline-bar" aria-hidden="true"></div>
+                <div class="timeline-ticks" aria-hidden="true">
+                  <i style="left: 0%"></i><i style="left: 25%"></i><i style="left: 50%"></i><i style="left: 75%"></i><i style="left: 100%"></i>
+                </div>
+                <div class="timeline-thumb" id="dwellerTimelineThumb" aria-hidden="true"></div>
+                <input type="range" id="dwellerTimelineRange" min="-2" max="2" step="0.001" value="-2" aria-label="Cross-section depth through the Dweller" />
+              </div>
+              <div class="timeline-labels" aria-hidden="true">
+                <span>FEET</span><span>HIPS</span><span>CHEST</span><span>SKULL</span><span>CROWN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <main class="hud">
+        <section class="story" id="story" aria-live="polite">
+          <div class="story-body" id="storyBody">
+            <p class="eyebrow">
+              <span id="chapterIndex">01</span><span class="eyebrow-slash">/</span><span>05</span>
+              <span class="eyebrow-rule" aria-hidden="true"></span>
+              <span id="chapterKicker">A FOUR-DIMENSIONAL SPECIES</span>
+            </p>
+            <h1 id="chapterTitle"><span>The Dweller</span><em>in four dimensions</em></h1>
+            <p class="lead" id="chapterLead">
+              It is not a person with extra parts. It is a humanoid solid in four dimensions — every point of it needs a
+              W coordinate as well as left, right, up, down, near and far. What reaches your eyes is only its
+              three-dimensional shadow: layered, doubled, never quite the whole person.
+            </p>
+            <div class="idea">
+              <span class="idea-tag">THE IDEA</span>
+              <p id="chapterIdea">
+                In its own space the Dweller is perfectly solid: two legs, two pairs of arms set at different W-depths,
+                two hearts on opposite sides of W, and two brains folded along W. Rotate it in four dimensions and those
+                layers fan through each other; colour tracks W, from cyan far to amber near.
+              </p>
+            </div>
+            <p class="try">
+              <span class="try-tag">TRY THIS</span>
+              <span id="chapterTry">
+                Drag to orbit its shadow. Then switch to Passage in the card and watch what happens when a Dweller
+                crosses our space — a real 3D slab of its body assembling from the feet up, then dissolving above the
+                crown.
+              </span>
+            </p>
+            <dl class="facts" id="chapterFacts">
+              <div><dt>4</dt><dd>arms</dd></div>
+              <div><dt>2</dt><dd>hearts</dd></div>
+              <div><dt>2</dt><dd>brains</dd></div>
+              <div><dt>∞</dt><dd>3D slices</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <aside class="instrument" id="instrument" aria-label="Interactive controls">
+          <!-- 01 · DWELLER -->
+          <section class="panel is-active" data-panel="dweller" aria-label="Dweller controls">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">Species instrument</p>
+                <h2 class="panel-title">Study the Dweller</h2>
+              </div>
+              <span class="status-pill" data-status="dweller"><i></i><span>Spinning</span></span>
+            </header>
+
+            <div class="mode-switch" role="tablist" aria-label="View mode">
+              <button type="button" class="mode-btn is-active" role="tab" aria-selected="true" data-dweller-mode-btn="shadow">
+                <span class="mode-name">4D Shadow</span>
+                <span class="mode-sub">what reaches our eyes</span>
+              </button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-dweller-mode-btn="passage">
+                <span class="mode-name">Passage</span>
+                <span class="mode-sub">through our 3D space</span>
+              </button>
+            </div>
+
+            <div class="dweller-pane dweller-pane--shadow">
+              <div class="rotation-rows" data-rotation="dweller"></div>
+
+              <div class="panel-block">
+                <span class="field-label">Presets</span>
+                <div class="chip-row" data-presets="dweller"></div>
+              </div>
+
+              <div class="panel-divider"></div>
+              <div class="lens-control" data-lens="dweller"></div>
+
+              <div class="toggle-row">
+                <button type="button" class="toggle-chip is-on" data-toggle="dweller-anatomy" aria-pressed="true">
+                  <span class="toggle-dot"></span>Anatomy
+                </button>
+                <button type="button" class="toggle-chip is-on" data-toggle="dweller-walk" aria-pressed="true">
+                  <span class="toggle-dot"></span>Walk cycle
+                </button>
+                <button type="button" class="icon-reset" data-reset="dweller" title="Reset orientation" aria-label="Reset orientation">
+                  <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" /><path d="M3 2.6v2.6h2.6" /></svg>
+                </button>
+              </div>
+              <p class="panel-footnote">Anatomy reveals the ivory skeleton, two hearts, two brains and four lungs inside the skin. Everything you see is one solid 4D body.</p>
+            </div>
+
+            <div class="dweller-pane dweller-pane--passage">
+              <div class="slice-readout">
+                <span class="field-label">Our 3D space sits at</span>
+                <div class="slice-equation"><span class="eq-var">w</span><span class="eq-op">=</span><strong id="dwellerValue">-2.000</strong></div>
+              </div>
+
+              <label class="range-field" for="dwellerRange">
+                <span class="range-head"><span>Cross-section depth</span><output id="dwellerRangeOut">-2.00</output></span>
+                <input class="range range--warm" type="range" id="dwellerRange" min="-2" max="2" step="0.001" value="-2" />
+                <span class="range-ends"><span>Before entry</span><span>After exit</span></span>
+              </label>
+
+              <div class="transport-row">
+                <button type="button" class="play-btn is-playing" id="dwellerPlay" aria-pressed="true">
+                  <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+                  <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.4 12.5 8l-7 4.6z" /></svg>
+                  <span id="dwellerPlayLabel">Pause scan</span>
+                </button>
+                <label class="inline-range" for="dwellerSpeed">
+                  <span class="range-head"><span>Drift speed</span><output id="dwellerSpeedOut">0.28</output></span>
+                  <input class="range" type="range" id="dwellerSpeed" min="0.06" max="0.5" step="0.01" value="0.28" />
+                </label>
+              </div>
+
+              <div class="shape-card">
+                <span class="field-label">Inside our universe right now</span>
+                <p class="shape-name" id="dwellerRegion">Before entry</p>
+                <p class="shape-detail" id="dwellerRegionDetail">Nothing of the Dweller has reached our space yet.</p>
+              </div>
+
+              <div class="passage-foot">
+                <button type="button" class="text-btn" id="dwellerResetPassage">Restart crossing</button>
+                <span class="passage-hint">Only the bright slab is touching our space; the ghost is the rest of the body, still outside it.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" data-panel="shadow" aria-label="Shadow controls">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">Projection instrument</p>
+                <h2 class="panel-title">Tumble the tesseract</h2>
+              </div>
+              <span class="status-pill" data-status="shadow"><i></i><span>Spinning</span></span>
+            </header>
+
+            <div class="rotation-rows" data-rotation="shadow"></div>
+
+            <div class="panel-block">
+              <span class="field-label">Presets</span>
+              <div class="chip-row" data-presets="shadow"></div>
+            </div>
+
+            <div class="panel-divider"></div>
+            <div class="lens-control" data-lens="shadow"></div>
+
+            <div class="toggle-row">
+              <button type="button" class="toggle-chip is-on" data-toggle="shadow-cells" aria-pressed="true">
+                <span class="toggle-dot"></span>Glass cells
+              </button>
+              <button type="button" class="toggle-chip" data-toggle="shadow-labels" aria-pressed="false">
+                <span class="toggle-dot"></span>Coordinates
+              </button>
+              <button type="button" class="icon-reset" data-reset="shadow" title="Reset orientation" aria-label="Reset orientation">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" /><path d="M3 2.6v2.6h2.6" /></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- 03 · PASSAGE -->
+          <section class="panel" data-panel="slice" aria-label="Passage controls">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">Slice instrument</p>
+                <h2 class="panel-title">Slide our universe</h2>
+              </div>
+              <span class="status-pill" data-status="slice"><i></i><span>Scanning</span></span>
+            </header>
+
+            <div class="slice-readout">
+              <span class="field-label">Our 3D space sits at</span>
+              <div class="slice-equation"><span class="eq-var">w</span><span class="eq-op">=</span><strong id="sliceValue">+0.580</strong></div>
+            </div>
+
+            <label class="range-field" for="sliceRange">
+              <span class="range-head"><span>Cross-section depth</span><output id="sliceRangeOut">+0.58</output></span>
+              <input class="range range--warm" type="range" id="sliceRange" min="-2" max="2" step="0.001" value="0.58" />
+              <span class="range-ends"><span>Before entry</span><span>After exit</span></span>
+            </label>
+
+            <div class="transport-row">
+              <button type="button" class="play-btn is-playing" id="slicePlay" aria-pressed="true">
+                <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+                <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.4 12.5 8l-7 4.6z" /></svg>
+                <span id="slicePlayLabel">Auto-scan</span>
+              </button>
+              <label class="inline-range" for="sliceSpeed">
+                <span class="range-head"><span>Drift speed</span><output id="sliceSpeedOut">0.17</output></span>
+                <input class="range" type="range" id="sliceSpeed" min="0.04" max="0.5" step="0.01" value="0.17" />
+              </label>
+            </div>
+
+            <div class="shape-card">
+              <span class="field-label">Inside our universe right now</span>
+              <p class="shape-name" id="sliceShapeName">Truncated tetrahedron</p>
+              <p class="shape-detail" id="sliceShapeDetail">12 vertices · 18 edges · 4 triangles + 4 hexagons</p>
+            </div>
+            <p class="panel-footnote">Only this intersection is real in our space. The rest of the tesseract stays hidden in the fourth dimension.</p>
+          </section>
+
+          <!-- 04 · DOUBLE SPIN -->
+          <section class="panel" data-panel="double" aria-label="Double spin controls">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">Rotation instrument</p>
+                <h2 class="panel-title">Two planes, one motion</h2>
+              </div>
+              <span class="status-pill" data-status="double"><i></i><span>Spinning</span></span>
+            </header>
+
+            <div class="rotation-rows" data-rotation="double"></div>
+
+            <div class="panel-block">
+              <span class="field-label">Presets</span>
+              <div class="chip-row" data-presets="double"></div>
+            </div>
+
+            <div class="panel-divider"></div>
+            <div class="lens-control" data-lens="double"></div>
+
+            <div class="toggle-row">
+              <button type="button" class="toggle-chip is-on" data-toggle="double-cells" aria-pressed="true">
+                <span class="toggle-dot"></span>Glass cells
+              </button>
+              <button type="button" class="icon-reset" data-reset="double" title="Reset orientation" aria-label="Reset orientation">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" /><path d="M3 2.6v2.6h2.6" /></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- 05 · HYPERSPHERE -->
+          <section class="panel" data-panel="sphere" aria-label="Hypersphere controls">
+            <header class="panel-head">
+              <div>
+                <p class="panel-kicker">Flow instrument</p>
+                <h2 class="panel-title">Stream the fibers</h2>
+              </div>
+              <span class="status-pill" data-status="sphere"><i></i><span>Streaming</span></span>
+            </header>
+
+            <div class="fiber-count">
+              <div>
+                <span class="field-label">Linked circles</span>
+                <strong id="sphereCount">108</strong>
+              </div>
+              <button type="button" class="play-btn is-playing" id="spherePlay" aria-pressed="true">
+                <svg class="ico-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+                <svg class="ico-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.4 12.5 8l-7 4.6z" /></svg>
+                <span id="spherePlayLabel">Flow on</span>
+              </button>
+            </div>
+
+            <label class="range-field" for="sphereFlow">
+              <span class="range-head"><span>Flow speed</span><output id="sphereFlowOut">0.38×</output></span>
+              <input class="range" type="range" id="sphereFlow" min="0" max="1.5" step="0.01" value="0.38" />
+              <span class="range-ends"><span>Still</span><span>Swift</span></span>
+            </label>
+
+            <label class="range-field" for="sphereDensity">
+              <span class="range-head"><span>Torus families</span><output id="sphereDensityOut">9</output></span>
+              <input class="range range--warm" type="range" id="sphereDensity" min="5" max="12" step="1" value="9" />
+              <span class="range-ends"><span>Sparse</span><span>Dense</span></span>
+            </label>
+
+            <div class="toggle-row">
+              <button type="button" class="toggle-chip is-on" id="sphereRingsToggle" aria-pressed="true">
+                <span class="toggle-dot"></span>Fiber rings
+              </button>
+              <button type="button" class="toggle-chip is-on" id="spherePointsToggle" aria-pressed="true">
+                <span class="toggle-dot"></span>Streaming points
+              </button>
+              <button type="button" class="icon-reset" id="sphereReset" title="Reset flow" aria-label="Reset flow">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" /><path d="M3 2.6v2.6h2.6" /></svg>
+              </button>
+            </div>
+
+            <div class="shape-card">
+              <span class="field-label">The Hopf fibration</span>
+              <p class="shape-name shape-name--sm">Every pair of rings is linked exactly once.</p>
+              <p class="shape-detail">The fade at the edge is only the map running out of room.</p>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="bottombar">
+        <div class="pager">
+          <button type="button" class="pager-btn pager-prev" id="prevBtn">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5" /></svg>
+            <span class="pager-copy"><small>Previous</small><span id="prevLabel">—</span></span>
+          </button>
+          <button type="button" class="pager-btn pager-next" id="nextBtn">
+            <span class="pager-copy"><small>Next</small><span id="nextLabel">Shadow</span></span>
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 3.5 12.5 9 7 14.5" /></svg>
+          </button>
+        </div>
+        <p class="orbit-hint">
+          <span class="mouse-ico" aria-hidden="true"></span>Drag to orbit
+          <span class="dot">·</span> Scroll to zoom
+          <span class="dot">·</span> Keys <kbd>1</kbd><span class="kbd-dash">–</span><kbd>5</kbd> switch chapters
+        </p>
+        <div class="progress-dots" id="progressDots" aria-hidden="true">
+          <span class="pdot is-active"></span><span class="pdot"></span><span class="pdot"></span><span class="pdot"></span><span class="pdot"></span>
+        </div>
+      </footer>
+
+      <div class="scrim" id="scrim" aria-hidden="true"></div>
+      <aside class="notes-drawer" id="notesDrawer" role="dialog" aria-modal="true" aria-labelledby="notesTitle" aria-hidden="true">
+        <header class="notes-head">
+          <div>
+            <p class="panel-kicker">Field notes · Vol. 01</p>
+            <h2 id="notesTitle">How to think in four dimensions</h2>
+          </div>
+          <button type="button" class="drawer-close" id="notesClose" aria-label="Close field notes">
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m4 4 10 10M14 4 4 14" /></svg>
+          </button>
+        </header>
+        <div class="notes-body">
+          <p class="notes-intro">
+            Nobody pictures four spatial dimensions directly — not even mathematicians. What we can do is build
+            instruments that translate it faithfully into something our eyes can read. We begin with a speculative
+            inhabitant, the Dweller, then move through the shapes that taught us how to see.
+          </p>
+          <ol class="notes-list">
+            <li>
+              <span class="note-num">01</span>
+              <div>
+                <h3>A species built along W</h3>
+                <p>
+                  The Dweller is a thought experiment: what would a person look like if their body were a genuine
+                  four-dimensional solid? Not a person with spare parts glued on. Each arm pair, each heart and each
+                  brain sits at its own <strong>W</strong> depth. Our eyes receive a 4D-to-3D shadow, so paired organs
+                  overlap and the second arm pair seems to float — in the Dweller's own space they are simply nested
+                  inside one body. Where its W-range crosses ours, we meet a true 3D cross-section: feet, shins, pelvis,
+                  chest and skull assembling feet-first, then letting go.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="note-num">02</span>
+              <div>
+                <h3>Four numbers, not three</h3>
+                <p>
+                  A point in our space needs three coordinates: left–right, up–down, near–far. A point in four-dimensional
+                  space needs one more, <strong>W</strong>. It is not time here — it is a fourth spatial direction,
+                  perpendicular to all three of ours. Our entire universe is one thin slice of that space.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="note-num">03</span>
+              <div>
+                <h3>A shadow is not the object</h3>
+                <p>
+                  The tesseract, or 8-cell, is the 4D analogue of a cube: 16 vertices, 32 equal edges, 24 square faces and
+                  8 cubic cells. In a 3D <em>shadow</em> its cells stretch and shrink with W. Every distortion you see is
+                  the projection — in four dimensions, every cell is a perfect cube.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="note-num">04</span>
+              <div>
+                <h3>Passing through is real</h3>
+                <p>
+                  If a 4D object drifts through our 3D space, we meet its cross-sections. Sliced along its long diagonal, a
+                  tesseract appears as a point, then a tetrahedron, then a truncated tetrahedron, then a regular
+                  octahedron — and reverses as it leaves. This slice is an actual 3D solid, not a projection.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="note-num">05</span>
+              <div>
+                <h3>Rotation happens in a plane</h3>
+                <p>
+                  In 3D, a rotation fixes a line — its axis. In 4D, a rotation fixes a whole plane and turns the two
+                  remaining directions into each other. Six coordinate planes are available, and rotations in
+                  perpendicular planes commute: two spins can coexist. That is why the 24-cell can double-spin.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="note-num">06</span>
+              <div>
+                <h3>A sphere with a 3D surface</h3>
+                <p>
+                  The 3-sphere S³ is the set of points in four-dimensional space at distance 1 from the origin. It is a
+                  3D space with no edge — finite, yet unbounded. The Hopf fibration fills it with great circles; under
+                  stereographic projection they become rings in ordinary 3D space, every pair linked once. The streaming
+                  points follow an isoclinic rotation: a double spin applied to the whole hypersphere.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div class="notes-keys">
+            <h3>Controls</h3>
+            <dl>
+              <div><dt>Drag</dt><dd>Orbit the 3D camera</dd></div>
+              <div><dt>Scroll / pinch</dt><dd>Zoom in and out</dd></div>
+              <div><dt>1 – 5</dt><dd>Jump between chapters</dd></div>
+              <div><dt>F</dt><dd>Open or close these notes</dd></div>
+              <div><dt>M</dt><dd>Toggle ambient sound</dd></div>
+              <div><dt>Esc</dt><dd>Close these notes</dd></div>
+            </dl>
+          </div>
+          <div class="notes-reading">
+            <h3>Further reading</h3>
+            <ul>
+              <li><a href="https://en.wikipedia.org/wiki/Four-dimensional_space" target="_blank" rel="noopener noreferrer">Four-dimensional space <span aria-hidden="true">&#8599;</span></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Tesseract" target="_blank" rel="noopener noreferrer">Tesseract <span aria-hidden="true">&#8599;</span></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/24-cell" target="_blank" rel="noopener noreferrer">24-cell <span aria-hidden="true">&#8599;</span></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Flatland" target="_blank" rel="noopener noreferrer">Flatland <span aria-hidden="true">&#8599;</span></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Hopf_fibration" target="_blank" rel="noopener noreferrer">Hopf fibration <span aria-hidden="true">&#8599;</span></a></li>
+              <li><a href="https://en.wikipedia.org/wiki/Stereographic_projection" target="_blank" rel="noopener noreferrer">Stereographic projection <span aria-hidden="true">&#8599;</span></a></li>
+            </ul>
+          </div>
+
+          <p class="notes-credit">
+            Built procedurally with Three.js. No models, no image textures, no stock footage — only equations, shaders
+            and light.
+          </p>
+        </div>
+      </aside>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader-inner">
+          <svg class="loader-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M20 4 34 12v16L20 36 6 28V12z" />
+            <path d="M20 12 27 16v8l-7 4-7-4v-8z" />
+            <path d="M20 4v8M6 12l7 4M6 28l7-4M20 36v-8M34 12l-7 4M34 28l-7-4" />
+          </svg>
+          <p class="loader-name">HYPERSPACE</p>
+          <p class="loader-caption">Calibrating the fourth axis</p>
+          <div class="loader-bar"><span></span></div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

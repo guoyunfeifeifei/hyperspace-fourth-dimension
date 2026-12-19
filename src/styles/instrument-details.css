@@ -1,0 +1,236 @@
+/* ==========================================================================
+   Instrument panel — slice and sphere specifics
+   ========================================================================== */
+
+.slice-readout {
+  margin-bottom: 12px;
+  padding: 10px 12px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.slice-readout .field-label {
+  margin-bottom: 3px;
+}
+
+.slice-equation {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.eq-var {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1;
+  color: var(--cyan);
+}
+
+.eq-op {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted-2);
+}
+
+.slice-equation strong {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.range-field {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.range-field .range {
+  --accent: var(--cyan);
+  height: 24px;
+  margin-top: 1px;
+}
+
+.range-field input[type='range'].range {
+  --accent: var(--cyan);
+}
+
+.range-field input[type='range'].range.range--warm,
+input[type='range'].range.range--warm {
+  --accent: #ffbf70;
+}
+
+.transport-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 3px 0 13px;
+}
+
+.inline-range {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.inline-range input[type='range'].range {
+  --accent: #ffbf70;
+  height: 22px;
+}
+
+.inline-range .range-head {
+  margin-bottom: 0;
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(243, 238, 227, 0.19);
+  background: rgba(243, 238, 227, 0.075);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.play-btn:hover {
+  background: rgba(243, 238, 227, 0.12);
+  border-color: rgba(243, 238, 227, 0.28);
+}
+
+.play-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.play-btn .ico-play {
+  display: none;
+  fill: currentColor;
+  stroke: none;
+}
+
+.play-btn:not(.is-playing) {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--muted);
+}
+
+.play-btn:not(.is-playing):hover {
+  color: var(--paper);
+  border-color: var(--line-strong);
+  background: rgba(243, 238, 227, 0.04);
+}
+
+.play-btn:not(.is-playing) .ico-pause {
+  display: none;
+}
+
+.play-btn:not(.is-playing) .ico-play {
+  display: block;
+}
+
+.shape-card {
+  padding: 12px 13px 11px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(100, 226, 255, 0.06), rgba(255, 179, 80, 0.045));
+}
+
+.shape-card .field-label {
+  margin-bottom: 5px;
+}
+
+.shape-name {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.005em;
+  color: var(--paper);
+}
+
+.shape-name--sm {
+  font-size: 21px;
+  line-height: 1.16;
+}
+
+.shape-detail {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.panel-footnote {
+  margin: 11px 2px 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.52;
+  color: var(--muted-2);
+}
+
+/* Sphere panel */
+
+.fiber-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px 10px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.024);
+}
+
+.fiber-count .field-label {
+  margin-bottom: 2px;
+}
+
+.fiber-count strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-display);
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.fiber-count .play-btn {
+  margin-top: 2px;
+}
+
+[data-panel='sphere'] .range-field {
+  margin-bottom: 10px;
+}
+
+[data-panel='sphere'] .shape-card {
+  margin-top: 12px;
+}
