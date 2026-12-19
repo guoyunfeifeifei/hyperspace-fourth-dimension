@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060b" />
+    <meta
+      name="description"
+      content="HYPERSPACE film still: The Hypersphere — a 15-second, 1920x1080 tour of the Hopf fibration of the 3-sphere."
+    />
+    <title>HYPERSPACE — The Hypersphere (15 s film)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="film-body">
+    <div id="film" class="film">
+      <canvas id="stage" class="film-canvas" aria-label="The Hypersphere: a Hopf fibration of the 3-sphere"></canvas>
+      <div class="fx-vignette" aria-hidden="true"></div>
+      <div class="fx-grain" aria-hidden="true"></div>
+
+      <!-- Persistent film HUD: shots 01-06 -->
+      <div class="hud" id="hud">
+        <div class="hud-shade hud-shade--top" aria-hidden="true"></div>
+        <div class="hud-shade hud-shade--bottom" aria-hidden="true"></div>
+        <header class="hud-top">
+          <div class="brand">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4 34 12v16L20 36 6 28V12z" />
+              <path d="M20 12 27 16v8l-7 4-7-4v-8z" />
+              <path d="M20 4v8M6 12l7 4M6 28l7-4M20 36v-8M34 12l-7 4M34 28l-7-4" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">HYPERSPACE</span>
+              <span class="brand-sub">A field guide to the fourth dimension</span>
+            </span>
+          </div>
+          <div class="readout-pill">
+            <span class="readout-dot"></span>
+            <span class="readout-strong">3-SPHERE · HOPF FIBRATION</span>
+            <span class="readout-sep"></span>
+            <span class="readout-dim">STEREOGRAPHIC MAP</span>
+          </div>
+        </header>
+        <footer class="hud-bottom">
+          <span class="hud-shot" id="hudShot">SHOT 01 / 07 — HERO</span>
+          <div class="hud-progress" id="hudProgress" aria-hidden="true">
+            <div class="hud-progress-track"></div>
+            <div class="hud-progress-fill" id="hudProgressFill"></div>
+            <i class="hud-progress-thumb" id="hudProgressThumb"></i>
+          </div>
+          <span class="hud-right">05 / 05 — THE HYPERSPHERE</span>
+        </footer>
+      </div>
+
+      <!-- Shot 01 — Hero: title, lead, facts, flow instrument -->
+      <section class="shot shot-hero" data-shot="1">
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-col">
+          <p class="eyebrow" data-in="0.10">
+            <i class="eyebrow-dot"></i>05 / 05 — THE 3-SPHERE<i class="eyebrow-rule"></i>THE HYPERSPHERE
+          </p>
+          <h1 class="hero-title">
+            <span data-in="0.20" data-dur="0.5">The Hypersphere</span>
+            <em data-in="0.34" data-dur="0.55">woven from circles</em>
+          </h1>
+          <p class="hero-lead" data-in="0.58">
+            A circle bounds a 2D disk. A sphere bounds a 3D ball. A 3-sphere bounds a 4D ball — flattened into our space,
+            it fills the room with rings, every one linked to every other.
+          </p>
+          <div class="hero-facts" data-in="0.78" data-dy="0">
+            <div class="fact" data-in="0.82"><strong>S³</strong><span>a 3-sphere</span></div>
+            <div class="fact" data-in="0.90"><strong>1</strong><span>Hopf fibration</span></div>
+            <div class="fact" data-in="0.98"><strong>∞</strong><span>linked rings</span></div>
+          </div>
+        </div>
+
+        <aside class="card hero-card" data-in="0.48" data-dx="46" data-dy="0" data-dur="0.55">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">FLOW INSTRUMENT</p>
+              <h2 class="card-title">Stream the fibers</h2>
+            </div>
+            <span class="status-pill"><i></i>STREAMING</span>
+          </div>
+          <div class="card-count">
+            <div>
+              <span class="card-label">LINKED CIRCLES</span>
+              <strong class="card-big">108</strong>
+            </div>
+            <span class="mock-btn"><i class="mock-pause"></i>Pause flow</span>
+          </div>
+          <div class="card-slider">
+            <div class="slider-head"><span>FLOW SPEED</span><output>0.38×</output></div>
+            <div class="slider-track">
+              <i class="slider-fill slider-fill--cyan" style="width: 25.3%"></i>
+              <i class="slider-thumb" style="left: 25.3%"></i>
+            </div>
+            <div class="slider-ends"><span>STILL</span><span>SWIFT</span></div>
+          </div>
+          <div class="card-slider">
+            <div class="slider-head"><span>TORUS FAMILIES</span><output>9</output></div>
+            <div class="slider-track">
+              <i class="slider-fill slider-fill--amber" style="width: 57.1%"></i>
+              <i class="slider-thumb" style="left: 57.1%"></i>
+            </div>
+            <div class="slider-ends"><span>SPARSE</span><span>DENSE</span></div>
+          </div>
+          <div class="card-chips">
+            <span class="chip"><i></i>Fiber rings</span>
+            <span class="chip"><i></i>Streaming points</span>
+            <span class="chip-reset" aria-hidden="true">↺</span>
+          </div>
+          <div class="card-note">
+            <span class="card-label">THE HOPF FIBRATION</span>
+            <em>Every pair of rings is linked exactly once.</em>
+            <p>The fade at the edge is only the map running out of room.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Shot 02 — Low orbit: every pair of rings is linked -->
+      <section class="shot shot-orbit" data-shot="2">
+        <div class="scrim scrim--left" aria-hidden="true"></div>
+        <div class="text-block text-block--tl">
+          <p class="eyebrow" data-in="0.08"><i class="eyebrow-dot eyebrow-dot--amber"></i>02 / THE HOPF FIBRATION</p>
+          <h2 class="headline" data-in="0.14" data-dur="0.45">
+            Every pair of rings
+            <em data-in="0.24" data-dur="0.45">is linked exactly once.</em>
+          </h2>
+          <p class="body-copy" data-in="0.36">
+            108 great circles of the 3-sphere, drawn by stereographic projection. No two rings touch. Every two are linked.
+          </p>
+        </div>
+        <div class="callout" id="coOuter">
+          <span class="co-dot co-dot--amber"></span><span class="co-stem"></span>
+          <div class="co-card">
+            <span class="co-kicker">OUTER TORUS</span>
+            <span class="co-value">amber rings, nearest the pole</span>
+          </div>
+        </div>
+        <div class="callout" id="coInner">
+          <span class="co-dot"></span><span class="co-stem"></span>
+          <div class="co-card">
+            <span class="co-kicker">INNER FIBRES</span>
+            <span class="co-value">cyan rings, gathered at the core</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shot 03 — Core macro: stereographic projection -->
+      <section class="shot shot-core" data-shot="3">
+        <div class="scrim scrim--bottom" aria-hidden="true"></div>
+        <div class="scrim scrim--left" aria-hidden="true"></div>
+        <div class="text-block text-block--bl">
+          <p class="eyebrow" data-in="0.08"><i class="eyebrow-dot"></i>03 / STEREOGRAPHIC PROJECTION</p>
+          <h2 class="headline" data-in="0.14" data-dur="0.45">
+            A flat map
+            <em data-in="0.24" data-dur="0.45">of the 3-sphere.</em>
+          </h2>
+          <p class="body-copy" data-in="0.36">
+            The way a flat map unfolds the globe, stereographic projection unfolds S³ into three dimensions — every point of
+            the hypersphere lands here, except the projection pole.
+          </p>
+        </div>
+        <div class="chip-line chip-line--tr" data-in="0.46">
+          <span class="chip-key">MAP</span><span>S³</span><i>→</i><span>R³</span><i class="sep"></i><span>POLE AT ∞</span>
+        </div>
+        <div class="callout" id="coPoint3">
+          <span class="co-dot"></span><span class="co-stem"></span>
+          <div class="co-card">
+            <span class="co-kicker">STREAMING POINT</span>
+            <span class="co-value">one of 432 points riding the fibres</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shot 04 — Overhead plan: nine torus families -->
+      <section class="shot shot-plan" data-shot="4">
+        <div class="scrim scrim--bottom" aria-hidden="true"></div>
+        <div class="text-block text-block--bl">
+          <p class="eyebrow" data-in="0.08"><i class="eyebrow-dot eyebrow-dot--amber"></i>04 / OVERHEAD PLAN</p>
+          <h2 class="headline" data-in="0.14" data-dur="0.45">
+            Nine torus families,
+            <em data-in="0.24" data-dur="0.45">nested pole to pole.</em>
+          </h2>
+          <p class="body-copy" data-in="0.36">
+            The Hopf fibration stretches S³ into nested tori. Each family carries 12 fibres; every fibre is a great circle,
+            and every two circles are linked.
+          </p>
+        </div>
+        <div class="stat-stack">
+          <div class="stat" data-in="0.52" data-dx="28" data-dy="0"><strong>9</strong><span>torus families</span></div>
+          <div class="stat" data-in="0.62" data-dx="28" data-dy="0"><strong>12</strong><span>fibres per family</span></div>
+          <div class="stat" data-in="0.72" data-dx="28" data-dy="0"><strong>108</strong><span>linked circles</span></div>
+        </div>
+      </section>
+
+      <!-- Shot 05 — Edge-on profile with live density sweep -->
+      <section class="shot shot-stream" data-shot="5">
+        <div class="scrim scrim--left" aria-hidden="true"></div>
+        <div class="scrim scrim--right" aria-hidden="true"></div>
+        <div class="text-block text-block--bl text-block--narrow">
+          <p class="eyebrow" data-in="0.08"><i class="eyebrow-dot eyebrow-dot--amber"></i>05 / LIVE INSTRUMENT</p>
+          <h2 class="headline headline--md" data-in="0.14" data-dur="0.45">
+            Dial the density
+            <em data-in="0.24" data-dur="0.45">up, live.</em>
+          </h2>
+          <p class="body-copy" data-in="0.36">
+            Torus families rebuild the fibration as you raise them — from 5 families and 60 linked circles up to 12 and
+            144. Every ring stays linked to every other.
+          </p>
+        </div>
+        <aside class="card stream-card" data-in="0.14" data-dx="46" data-dy="0" data-dur="0.5">
+          <div class="card-head">
+            <div>
+              <p class="card-kicker">FLOW INSTRUMENT</p>
+              <h2 class="card-title">Stream the fibers</h2>
+            </div>
+            <span class="status-pill"><i></i>STREAMING</span>
+          </div>
+          <div class="card-count">
+            <div>
+              <span class="card-label">LINKED CIRCLES</span>
+              <strong class="card-big" id="s5Circles">60</strong>
+            </div>
+            <span class="mock-btn"><i class="mock-pause"></i>Pause flow</span>
+          </div>
+          <div class="card-slider">
+            <div class="slider-head"><span>FLOW SPEED</span><output id="s5FlowOut">0.38×</output></div>
+            <div class="slider-track">
+              <i class="slider-fill slider-fill--cyan" id="s5FlowFill" style="width: 25.3%"></i>
+              <i class="slider-thumb" id="s5FlowThumb" style="left: 25.3%"></i>
+            </div>
+            <div class="slider-ends"><span>STILL</span><span>SWIFT</span></div>
+          </div>
+          <div class="card-slider">
+            <div class="slider-head"><span>TORUS FAMILIES</span><output id="s5ToriOut">5</output></div>
+            <div class="slider-track">
+              <i class="slider-fill slider-fill--amber" id="s5ToriFill" style="width: 0%"></i>
+              <i class="slider-thumb" id="s5ToriThumb" style="left: 0%"></i>
+            </div>
+            <div class="slider-ends"><span>SPARSE</span><span>DENSE</span></div>
+          </div>
+          <div class="card-chips">
+            <span class="chip"><i></i>Fiber rings</span>
+            <span class="chip"><i></i>Streaming points</span>
+            <span class="chip-reset" aria-hidden="true">↺</span>
+          </div>
+          <div class="card-note">
+            <span class="card-label">THE HOPF FIBRATION</span>
+            <em>Every pair of rings is linked exactly once.</em>
+            <p>The fade at the edge is only the map running out of room.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Shot 06 — Reverse low orbit: streaming points -->
+      <section class="shot shot-points" data-shot="6">
+        <div class="scrim scrim--left" aria-hidden="true"></div>
+        <div class="text-block text-block--tl">
+          <p class="eyebrow" data-in="0.08"><i class="eyebrow-dot"></i>06 / STREAMING POINTS</p>
+          <h2 class="headline" data-in="0.14" data-dur="0.45">
+            One rotation,
+            <em data-in="0.24" data-dur="0.45">every point.</em>
+          </h2>
+          <p class="body-copy" data-in="0.36">
+            All 432 bright points stream along their fibres at the same rate — an isoclinic double rotation of the whole
+            <span class="nw">3-sphere</span>.
+          </p>
+        </div>
+        <div class="chip-line chip-line--tr" data-in="0.44">
+          <span class="chip-key">LIVE</span><span>FLOW SPEED 1.15×</span><i class="sep"></i><span>432 POINTS</span>
+        </div>
+        <div class="callout" id="coPoint6">
+          <span class="co-dot"></span><span class="co-stem"></span>
+          <div class="co-card">
+            <span class="co-kicker">STREAMING POINT</span>
+            <span class="co-value">one point, one great circle</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shot 07 — Pull-back & end card -->
+      <section class="shot shot-finale" data-shot="7">
+        <div class="end-scrim" aria-hidden="true"></div>
+        <div class="end-card">
+          <div class="end-brand" data-in="0.10">
+            <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M20 4 34 12v16L20 36 6 28V12z" />
+              <path d="M20 12 27 16v8l-7 4-7-4v-8z" />
+              <path d="M20 4v8M6 12l7 4M6 28l7-4M20 36v-8M34 12l-7 4M34 28l-7-4" />
+            </svg>
+            <span>HYPERSPACE</span>
+          </div>
+          <h2 class="end-title">
+            <span data-in="0.20" data-dur="0.55">The Hypersphere</span>
+            <em data-in="0.32" data-dur="0.55">woven from circles</em>
+          </h2>
+          <p class="end-sub" data-in="0.50">A FIELD GUIDE TO THE FOURTH DIMENSION</p>
+          <div class="end-url" data-in="0.62">
+            <span class="end-url-label">OPEN THE FIELD GUIDE</span>
+            <span class="end-url-value">guoyunfeifei.github.io/hypersphere-fourth-dimension</span>
+          </div>
+          <div class="end-meta" data-in="0.78">
+            <span>05 / 05 — THE 3-SPHERE</span><i></i><span>108 LINKED CIRCLES</span><i></i><span>THREE.JS · PROCEDURAL</span>
+          </div>
+        </div>
+        <div class="end-foot">
+          <span data-in="0.86">HYPERSPACE · 15 SECONDS</span>
+          <span data-in="0.90">05 / 07 — PULL-BACK &amp; END CARD</span>
+        </div>
+      </section>
+
+      <!-- Tracked callouts and badges are positioned by src/video.js -->
+    </div>
+    <script type="module" src="/src/video.js"></script>
+  </body>
+</html>

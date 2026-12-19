@@ -2,3 +2,7 @@ node_modules/
 dist/
 *.log
 tools/shots-dev/
+video/frames/
+video/stills/
+video/_verify/
+video/final/*.mp4

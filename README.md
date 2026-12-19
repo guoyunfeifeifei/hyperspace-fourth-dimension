@@ -417,6 +417,24 @@ Captured from the production build with `?paused=1` for stable frames.
 
 ---
 
+## Film — The Hypersphere, 15 seconds
+
+A silent 15.00 s film of chapter 05, rendered from the real scene: 1920 × 1080, 24 fps, 360 frames,
+H.264 High / yuv420p / BT.709, seven shots cut in camera. The MP4 is a local deliverable and stays
+out of git; the capture page, tools, storyboard and poster are committed.
+
+* `video/storyboard.jpg` — nine stills from the finished film plus a top-down camera map
+* `video/storyboard.md` — shot list, camera moves, copy deck and QA notes
+* `video/README.md` — specs, rebuild commands and capture notes
+* `video/final/poster.jpg` — poster frame at 1.80 s
+* MP4 (not committed): `video/final/hypersphere-15s-1080p.mp4`
+
+To rebuild: start `npx vite --host 127.0.0.1 --port 5199 --strictPort`, then run
+`node video/tools/render_frames.mjs 24 0 15`, `node video/tools/encode.mjs` and
+`node video/tools/make_storyboard.mjs`.
+
+---
+
 ## Further reading
 
 The same links are available inside the Field notes drawer:
